@@ -4,6 +4,8 @@ A firefox nightly "fork" designed around nacho libre
 ** HOW TO SETUP FIREFOX NLE **
 Prerequisites :
 * Firefox (preferably nightly)
+
+ 
  https://www.firefox.com/en-US/download/all/desktop-release/
  https://www.firefox.com/en-US/download/all/desktop-developer/
  https://www.firefox.com/en-US/download/all/desktop-nightly/
