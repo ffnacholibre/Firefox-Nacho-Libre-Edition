@@ -1,0 +1,29 @@
+/* ==========================================================================
+   TARGET THE logo THUMBNAIL INSIDE THE NEW TAB PAGE CONTENT
+   ========================================================================== */
+
+@-moz-document url("about:home"), url("about:newtab") {
+  
+  .logo-and-wordmark {
+    display: flex !important;
+    align-items: center !important;     /* Centers mask and text vertically relative to each other */
+    justify-content: center !important; /* Centers the whole block on the page */
+    gap: 16px !important;               /* Adds a clean gap between mask and text */
+  }
+
+  /* 2. Swap the default Firefox logo out for our custom Nightly Luchador Mask */
+  .logo-and-wordmark .logo {
+    background-image: url("nachomask.png") !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    width: 140px !important;  
+    height: 140px !important;
+    margin: 0 !important;               /* Removes any default asymmetric margins */
+  }
+  .customize-button, .personalize-button {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }

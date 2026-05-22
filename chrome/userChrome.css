@@ -1,0 +1,122 @@
+/* ==========================================================================
+   FIREFOX: NACHO LIBRE EDITION (RED & WHITE VARIANT)
+   "Chanclas, Capes, and Open Source Glory"
+   ========================================================================== */
+
+:root {
+  --nacho-red: #CE1126;
+  --nacho-white: #FFFFFF;
+  --nacho-gold: #FFD700;
+  
+  /* Overriding Firefox UI Colors */
+  --arrowpanel-background: var(--nacho-red) !important;
+  --arrowpanel-color: var(--nacho-gold) !important;
+  
+  /* FORCE INLINE BUTTONS TO BE VISIBLE AGAINST THE RED BACKGROUND */
+  --toolbarbutton-icon-fill: var(--nacho-gold) !important;
+  --lwt-toolbarbutton-icon-fill: var(--nacho-gold) !important;
+}
+
+/* 1. THE TOP BAR: Bold Crimson with Gold Border Accent */
+#nav-bar, #TabsToolbar, #PersonalToolbar {
+  background-color: var(--nacho-red) !important;
+  background-image: none !important;
+  border-bottom: 3px solid var(--nacho-gold) !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5) !important;
+}
+
+/* 2. THE TABS: Clean White with Championship Gold Border */
+.tab-background {
+  background-color: var(--nacho-white) !important;
+  border: 3px solid var(--nacho-gold) !important;
+  border-radius: 10px 10px 0 0 !important;
+  margin-top: 4px !important;
+}
+
+/* Fix Unselected Tabs background to prevent transparency glitching */
+.tabbrowser-tab:not([selected]) .tab-background {
+  background-color: rgba(255, 255, 255, 0.7) !important; /* Slightly dimmer white so active tab stands out */
+}
+
+/* Active Tab: Bold Red Impact Typography */
+.tabbrowser-tab[selected] .tab-text {
+  color: var(--nacho-red) !important;
+  font-weight: 900 !important;
+  font-family: "Impact", "Arial Black", sans-serif !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Unselected Tabs Text: Black for high contrast readability against white tabs */
+.tabbrowser-tab:not([selected]) .tab-text {
+  color: #111111 !important;
+  font-weight: bold !important;
+}
+
+/* Fix Tab Close Buttons (X) visibility */
+.tab-close-button {
+  fill: #000000 !important; /* Pure black X icon so it pops on the white tab */
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+.tabbrowser-tab:not([selected]) .tab-close-button {
+  fill: #444444 !important; /* Dimmed black X on background tabs */
+}
+
+/* Fix the "+" New Tab button visibility */
+#tabs-newtab-button, #TabsToolbar #new-tab-button {
+  fill: var(--nacho-gold) !important;
+  color: var(--nacho-gold) !important;
+  opacity: 1 !important;
+}
+
+/* Fix Windows/Mac/Linux Maximize, Minimize, Close window buttons */
+.titlebar-button {
+  stroke: var(--nacho-white) !important; /* Forces the lines/shapes to show as white */
+  fill: var(--nacho-white) !important;
+}
+.titlebar-button-remove:hover {
+  background-color: var(--nacho-gold) !important; /* Custom hover state for the close button */
+}
+
+/* 3. THE URL BAR: Pure Gold Ring */
+#urlbar-input-container {
+  background-color: var(--nacho-white) !important;
+  border: 3px solid var(--nacho-gold) !important;
+  border-radius: 20px !important;
+}
+
+#urlbar-input {
+  color: #000000 !important;
+  font-weight: bold !important;
+  font-family: "Comic Sans MS", cursive, sans-serif !important; 
+}
+
+/* Back, Forward, and Home button color adaptations */
+.toolbarbutton-icon, .chromeclass-toolbar-additional {
+  fill: var(--nacho-gold) !important;
+  color: var(--nacho-gold) !important;
+}
+/* ==========================================================================
+   REPLACE THE TAB FAVORITE / BRANDING ICON WITH THE LUCHADOR MASK
+   ========================================================================== */
+
+/* 1. Target the loading / default branding icon on normal tabs */
+.tab-icon-stack .tab-icon-image[src="chrome://branding/content/icon32.png"],
+.tab-icon-stack .tab-icon-image[src="chrome://browser/content/fx_nightly_icon.svg"],
+.tab-icon-stack .tab-icon-image:not([src]) {
+  content: url("nachomask.png") !important;
+}
+
+/* 2. Target the specific "New Tab" page icon inside the tab bar */
+.tabbrowser-tab[label="New Tab"] .tab-icon-image,
+.tabbrowser-tab[title="New Tab"] .tab-icon-image {
+  content: url("nachomask.png") !important;
+}
+
+/* 3. Ensure the sizing matches perfectly without cutting off the mask */
+.tab-icon-image {
+  width: 16px !important;
+  height: 16px !important;
+  object-fit: contain !important;
+}
