@@ -7,7 +7,9 @@ Prerequisites :
 
  
  https://www.firefox.com/en-US/download/all/desktop-release/
+ 
  https://www.firefox.com/en-US/download/all/desktop-developer/
+ 
  https://www.firefox.com/en-US/download/all/desktop-nightly/
 
 When you get your firefox edition, go to about:config and type "toolkit.legacyUserProfileCustomizations.stylesheets", set it to true.
